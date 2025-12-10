@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart AI Resume System - Job Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    width: 100%;
+    background-color: #2a9d8f; /* soft teal */
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar h1 {
+    margin: 0;
+    font-size: 1.6em;
+    font-weight: 600;
+    color: #e8f0fe; /* soft light blue */
+}
+
+.container {
+    width: 95%;
+    max-width: 850px;
+    background: #fff;
+    padding: 35px;
+    margin: 30px auto;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 30px;
+    color: #111;
+}
+
+.section {
+    margin-bottom: 25px;
+    border-radius: 12px;
+    padding: 18px 22px;
+    background: #fafafa;
+    border-left: 5px solid #2a9d8f; /* colored left border */
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.section:hover {
+    background: #f5f5f5;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.section h3 {
+    margin: 0;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.section p {
+    margin: 4px 0;
+    font-size: 15px;
+    color: #333;
+}
+
+.collapse-content {
+    display: block; /* open by default */
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    background-color: #2a9d8f; /* soft teal button */
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.25s;
+    margin-top: 20px;
+}
+
+.button:hover {
+    background-color: #21867a; /* slightly darker on hover */
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <h1>Smart AI Resume System</h1>
+</div>
+
+<div class="container">
+    <h2>Job Analysis Result</h2>
+
+    <div class="section" onclick="toggleCollapse(this)">
+        <h3>💼 Skills</h3>
+        <div class="collapse-content">
+            <ul>
+                {% for skill in job_data.get('skills', []) %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="section" onclick="toggleCollapse(this)">
+        <h3>🔑 Keywords</h3>
+        <div class="collapse-content">
+            <ul>
+                {% for keyword in job_data.get('keywords', []) %}
+                    <li>{{ keyword }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="section" onclick="toggleCollapse(this)">
+        <h3>📝 Responsibilities</h3>
+        <div class="collapse-content">
+            <ul>
+                {% for r in job_data.get('responsibilities', []) %}
+                    <li>{{ r }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="section" onclick="toggleCollapse(this)">
+        <h3>🛠️ Tools</h3>
+        <div class="collapse-content">
+            <ul>
+                {% for tool in job_data.get('tools', []) %}
+                    <li>{{ tool }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="section" onclick="toggleCollapse(this)">
+        <h3>🎯 Experience</h3>
+        <div class="collapse-content">
+            <p><strong>Required:</strong></p>
+            <ul>
+                {% for item in job_data.get('experience', {}).get('required', []) %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+
+            <p><strong>Preferred:</strong></p>
+            <ul>
+                {% for item in job_data.get('experience', {}).get('preferred', []) %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <button class="button" onclick="window.print()">Print/Save as PDF</button>
+</div>
+
+<script>
+function toggleCollapse(section) {
+    const content = section.querySelector('.collapse-content');
+    content.style.display = content.style.display === 'block' ? 'none' : 'block';
+}
+</script>
+
+</body>
+</html>
